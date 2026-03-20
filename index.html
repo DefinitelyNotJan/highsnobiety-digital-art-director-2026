@@ -1,888 +1,551 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Jan Lönnqvist — Senior Creative Application — Highsnobiety</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;900&display=swap');
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        :root {
-            --black: #000;
-            --white: #fff;
-            --gray-100: #f0f0f0;
-            --gray-200: #e0e0e0;
-            --gray-400: #999;
-            --gray-600: #737373;
-            --gray-800: #333;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--black);
-            color: var(--white);
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
-
-        /* ====== PARALLAX SECTIONS ====== */
-        .parallax-section {
-            position: relative;
-            overflow: hidden;
-            will-change: transform;
-        }
-
-        .parallax-bg {
-            position: absolute;
-            top: -30%;
-            left: 0;
-            width: 100%;
-            height: 160%;
-            will-change: transform;
-            z-index: 0;
-        }
-
-        /* ====== NAV ====== */
-        nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 18px 40px;
-            background: rgba(0,0,0,0.9);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-            mix-blend-mode: normal;
-        }
-
-        nav .brand {
-            font-family: 'Anton', sans-serif;
-            font-size: 1.1rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-        }
-
-        nav .nav-links a {
-            font-size: 0.65rem;
-            font-weight: 500;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--gray-400);
-            text-decoration: none;
-            margin-left: 24px;
-            transition: color 0.3s;
-        }
-
-        nav .nav-links a:hover { color: var(--white); }
-
-        /* ====== HERO ====== */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 0 48px 80px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-bg-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(20vw, 28vw, 35vw);
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.03);
-            white-space: nowrap;
-            pointer-events: none;
-            line-height: 0.85;
-            letter-spacing: -0.03em;
-        }
-
-        .hero-label {
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            color: var(--gray-400);
-            margin-bottom: 20px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero h1 {
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(4rem, 10vw, 9rem);
-            text-transform: uppercase;
-            line-height: 0.88;
-            letter-spacing: -0.02em;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero h1 .outline {
-            -webkit-text-stroke: 1.5px rgba(255,255,255,0.6);
-            color: transparent;
-        }
-
-        .hero-sub {
-            margin-top: 28px;
-            font-size: 1.05rem;
-            font-weight: 300;
-            line-height: 1.7;
-            color: var(--gray-400);
-            max-width: 520px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .scroll-line {
-            position: absolute;
-            bottom: 0;
-            left: 48px;
-            width: 1px;
-            height: 60px;
-            background: linear-gradient(180deg, var(--gray-600), transparent);
-            animation: scrollPulse 2s ease-in-out infinite;
-        }
-
-        @keyframes scrollPulse {
-            0%, 100% { opacity: 0.3; transform: scaleY(1); }
-            50% { opacity: 0.8; transform: scaleY(1.2); }
-        }
-
-        /* ====== CULTURE MARQUEE ====== */
-        .marquee-section {
-            padding: 0;
-            overflow: hidden;
-            border-top: 1px solid rgba(255,255,255,0.06);
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
-
-        .marquee-track {
-            display: flex;
-            white-space: nowrap;
-            animation: marqueeScroll 25s linear infinite;
-        }
-
-        .marquee-track.reverse {
-            animation-direction: reverse;
-        }
-
-        .marquee-item {
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(3rem, 6vw, 5.5rem);
-            text-transform: uppercase;
-            padding: 20px 0;
-            color: var(--white);
-            flex-shrink: 0;
-        }
-
-        .marquee-item .dot {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            background: var(--white);
-            border-radius: 50%;
-            margin: 0 32px;
-            vertical-align: middle;
-        }
-
-        .marquee-item .outline-text {
-            -webkit-text-stroke: 1px rgba(255,255,255,0.4);
-            color: transparent;
-        }
-
-        @keyframes marqueeScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        /* ====== SPLIT SECTIONS ====== */
-        .split {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            min-height: 100vh;
-        }
-
-        .split-text {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 80px 56px;
-        }
-
-        .split-visual {
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .split-visual-inner {
-            width: 100%;
-            height: 100%;
-            position: relative;
-        }
-
-        .section-number {
-            font-family: 'Anton', sans-serif;
-            font-size: 8rem;
-            color: rgba(255,255,255,0.04);
-            line-height: 1;
-            margin-bottom: -20px;
-        }
-
-        .section-tag {
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--gray-600);
-            margin-bottom: 20px;
-        }
-
-        .section-title {
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(2.2rem, 4vw, 3.8rem);
-            text-transform: uppercase;
-            line-height: 0.95;
-            margin-bottom: 24px;
-            letter-spacing: -0.01em;
-        }
-
-        .section-body {
-            font-size: 0.95rem;
-            font-weight: 300;
-            line-height: 1.8;
-            color: var(--gray-400);
-            max-width: 460px;
-        }
-
-        .section-body strong {
-            color: var(--white);
-            font-weight: 600;
-        }
-
-        /* ====== VISUAL PANELS (CSS art/patterns) ====== */
-        .culture-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: 1fr 1fr;
-            gap: 3px;
-            width: 100%;
-            height: 100%;
-            background: var(--black);
-        }
-
-        .culture-cell {
-            background: var(--gray-100);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .culture-cell .cell-text {
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(1.5rem, 3vw, 2.5rem);
-            text-transform: uppercase;
-            color: var(--black);
-            text-align: center;
-            padding: 20px;
-            line-height: 1;
-        }
-
-        .culture-cell:nth-child(2) { background: var(--white); }
-        .culture-cell:nth-child(3) { background: var(--white); }
-        .culture-cell:nth-child(4) { background: var(--gray-100); }
-
-        .culture-cell .cell-number {
-            position: absolute;
-            bottom: 8px;
-            right: 12px;
-            font-size: 0.55rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            color: var(--gray-400);
-        }
-
-        /* ====== STACKED TEXT PANEL ====== */
-        .stack-panel {
-            width: 100%;
-            height: 100%;
-            background: var(--white);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 48px;
-        }
-
-        .stack-word {
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(2.5rem, 5vw, 4.5rem);
-            text-transform: uppercase;
-            line-height: 0.95;
-            color: var(--black);
-        }
-
-        .stack-word.ghost {
-            -webkit-text-stroke: 1.5px var(--black);
-            color: transparent;
-        }
-
-        /* ====== STRIPE PANEL ====== */
-        .stripe-panel {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .stripe {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            padding: 0 32px;
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(1rem, 2vw, 1.6rem);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-            transition: background 0.3s, color 0.3s;
-        }
-
-        .stripe:hover {
-            background: var(--white);
-            color: var(--black);
-        }
-
-        .stripe .year {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.6rem;
-            font-weight: 500;
-            letter-spacing: 0.15em;
-            color: var(--gray-600);
-            margin-left: auto;
-        }
-
-        .stripe:hover .year { color: var(--gray-800); }
-
-        /* ====== FULL-WIDTH STATEMENT ====== */
-        .statement {
-            padding: 15vh 48px;
-            text-align: center;
-            position: relative;
-        }
-
-        .statement-text {
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(3rem, 7vw, 7rem);
-            text-transform: uppercase;
-            line-height: 0.92;
-            letter-spacing: -0.02em;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .statement-text .thin {
-            -webkit-text-stroke: 1.5px rgba(255,255,255,0.5);
-            color: transparent;
-        }
-
-        /* ====== EXPERIENCE TICKER ====== */
-        .ticker-section {
-            padding: 10vh 48px;
-            border-top: 1px solid rgba(255,255,255,0.06);
-        }
-
-        .ticker-label {
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--gray-600);
-            margin-bottom: 48px;
-        }
-
-        .ticker-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: rgba(255,255,255,0.06);
-        }
-
-        .ticker-card {
-            background: var(--black);
-            padding: 36px 28px;
-        }
-
-        .ticker-card .tc-brand {
-            font-family: 'Anton', sans-serif;
-            font-size: 1.6rem;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        .ticker-card .tc-role {
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--gray-600);
-            margin-bottom: 14px;
-        }
-
-        .ticker-card .tc-desc {
-            font-size: 0.85rem;
-            font-weight: 300;
-            line-height: 1.65;
-            color: var(--gray-400);
-        }
-
-        /* ====== TOOLS ====== */
-        .tools-section {
-            padding: 10vh 48px;
-            border-top: 1px solid rgba(255,255,255,0.06);
-        }
-
-        .tools-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 32px;
-        }
-
-        .tool-pill {
-            font-size: 0.65rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 10px 20px;
-            border: 1px solid rgba(255,255,255,0.12);
-            color: var(--gray-400);
-            transition: all 0.3s;
-        }
-
-        .tool-pill:hover {
-            background: var(--white);
-            color: var(--black);
-            border-color: var(--white);
-        }
-
-        /* ====== CTA ====== */
-        .cta {
-            padding: 15vh 48px;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.06);
-        }
-
-        .cta h2 {
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(3rem, 6vw, 5rem);
-            text-transform: uppercase;
-            line-height: 0.92;
-            margin-bottom: 24px;
-        }
-
-        .cta p {
-            font-size: 1rem;
-            font-weight: 300;
-            color: var(--gray-400);
-            margin-bottom: 40px;
-        }
-
-        .cta-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        .cta-buttons a {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            text-decoration: none;
-            padding: 16px 40px;
-            border: 1.5px solid var(--white);
-            color: var(--white);
-            transition: all 0.3s;
-        }
-
-        .cta-buttons a:hover {
-            background: var(--white);
-            color: var(--black);
-        }
-
-        .cta-buttons a.filled {
-            background: var(--white);
-            color: var(--black);
-        }
-
-        .cta-buttons a.filled:hover {
-            background: transparent;
-            color: var(--white);
-        }
-
-        /* ====== FOOTER ====== */
-        footer {
-            padding: 32px 48px;
-            text-align: center;
-            font-size: 0.6rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.15);
-            border-top: 1px solid rgba(255,255,255,0.04);
-        }
-
-        /* ====== RESPONSIVE ====== */
-        @media (max-width: 900px) {
-            .split { grid-template-columns: 1fr; }
-            .split-visual { min-height: 60vh; }
-            .ticker-grid { grid-template-columns: 1fr; }
-            .hero { padding: 0 24px 60px; }
-            .split-text { padding: 60px 24px; }
-            nav { padding: 16px 20px; }
-        }
-
-        /* ====== REVEAL ANIMATION ====== */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Jan Lönnqvist · Digital Art Director & Designer · Highsnobiety</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #ffffff;
+    --black: #000000;
+    --text: #000000;
+    --text-dim: rgba(0,0,0,0.5);
+    --text-muted: rgba(0,0,0,0.2);
+    --border: rgba(0,0,0,0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+    background: var(--bg); color: var(--text);
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    overflow-x: hidden; cursor: none; -webkit-font-smoothing: antialiased;
+}
+#scroll-spacer { height: 1200vh; }
+#webgl { position: fixed; inset: 0; z-index: 1; }
+.cursor {
+    position: fixed; width: 24px; height: 24px; border: 1.5px solid var(--black);
+    border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background 0.3s;
+}
+.cursor.hover { width: 64px; height: 64px; background: rgba(0,0,0,0.04); }
+.cursor-dot {
+    position: fixed; width: 5px; height: 5px; background: var(--black);
+    border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+}
+#loader {
+    position: fixed; inset: 0; background: var(--bg); z-index: 1000;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+#loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-bar { width: 120px; height: 2px; background: var(--border); border-radius: 1px; overflow: hidden; }
+.loader-bar-fill { height: 100%; width: 0%; background: var(--black); animation: loaderFill 1.8s ease-in-out forwards; }
+@keyframes loaderFill { to { width: 100%; } }
+nav {
+    position: fixed; top: 0; left: 0; right: 0; padding: 28px 48px;
+    display: flex; justify-content: space-between; align-items: center; z-index: 100;
+}
+.nav-logo { display: flex; align-items: center; gap: 14px; }
+.nav-logo img { height: 14px; width: auto; }
+.nav-logo span { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+.nav-links { display: flex; gap: 36px; }
+.nav-links a {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none; transition: color 0.3s; cursor: none;
+}
+.nav-links a:hover { color: var(--black); }
+.zone {
+    position: fixed; z-index: 50; pointer-events: none; opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.zone.active { opacity: 1; pointer-events: auto; }
+.zone-hero { bottom: 14vh; left: 6vw; max-width: 600px; transform: translateY(40px); }
+.zone-hero.active { transform: translateY(0); }
+.hero-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--black); margin-bottom: 20px; display: flex; align-items: center; gap: 14px;
+}
+.hero-label::before { content: ''; width: 36px; height: 1.5px; background: var(--black); }
+.hero-name {
+    font-family: 'DM Sans', sans-serif; font-size: clamp(56px, 10vw, 110px);
+    font-weight: 900; line-height: 0.88; letter-spacing: -0.04em; margin-bottom: 24px;
+}
+.hero-name .outline { -webkit-text-stroke: 1.5px var(--text); -webkit-text-fill-color: transparent; }
+.hero-role { font-size: 15px; font-weight: 400; color: var(--text-dim); line-height: 1.7; max-width: 440px; }
+.hero-role strong { color: var(--text); font-weight: 500; }
+.zone-side { top: 50%; max-width: 440px; transform: translateY(-50%); }
+.zone-side.left { left: 6vw; transform: translateY(-50%) translateX(-60px); }
+.zone-side.left.active { transform: translateY(-50%) translateX(0); }
+.zone-side.right { right: 6vw; text-align: right; transform: translateY(-50%) translateX(60px); }
+.zone-side.right.active { transform: translateY(-50%) translateX(0); }
+.zone-label {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+}
+.zone-side.right .zone-label { justify-content: flex-end; }
+.zone-label::before { content: ''; width: 24px; height: 1px; }
+.zone-label.black { color: var(--black); }
+.zone-label.black::before { background: var(--black); }
+.zone-label.dim { color: var(--text-dim); }
+.zone-label.dim::before { background: var(--text-dim); }
+.zone-title {
+    font-family: 'DM Sans', sans-serif; font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 16px;
+}
+.zone-text { font-size: 14px; font-weight: 400; color: var(--text-dim); line-height: 1.8; }
+.zone-text .hl { color: var(--text); font-weight: 500; }
+.zone-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.zone-side.right .zone-tags { justify-content: flex-end; }
+.tag {
+    padding: 8px 16px; font-size: 11px; font-weight: 500; letter-spacing: 0.02em;
+    border-radius: 100px; border: 1px solid var(--border); color: var(--text-dim); transition: all 0.3s;
+}
+.tag:hover { border-color: var(--black); color: var(--black); }
+.tag.black { border-color: rgba(0,0,0,0.2); color: var(--black); }
+.zone-period { font-size: 11px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.04em; margin-bottom: 6px; }
+.zone-cta { top: 50%; left: 50%; transform: translate(-50%, -50%) translateY(40px); text-align: center; max-width: 560px; }
+.zone-cta.active { transform: translate(-50%, -50%) translateY(0); }
+.cta-title {
+    font-family: 'DM Sans', sans-serif; font-size: clamp(40px, 6vw, 72px);
+    font-weight: 900; letter-spacing: -0.03em; line-height: 1; margin-bottom: 16px;
+}
+.cta-text { font-size: 15px; color: var(--text-dim); line-height: 1.7; margin-bottom: 36px; }
+.cta-buttons { display: flex; gap: 14px; justify-content: center; }
+.btn {
+    padding: 15px 32px; font-size: 11px; font-weight: 600; font-family: inherit;
+    letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+    border-radius: 0; transition: all 0.3s; cursor: none;
+}
+.btn-primary { background: var(--black); color: white; border: none; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+.btn-secondary { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
+.btn-secondary:hover { border-color: var(--black); color: var(--black); }
+.progress-bar { position: fixed; top: 0; left: 0; height: 2px; background: var(--black); z-index: 101; width: 0%; transition: width 0.1s; }
+.zone-marker { position: fixed; right: 48px; bottom: 48px; font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); z-index: 100; }
+.zone-marker .num { color: var(--black); margin-right: 10px; font-weight: 600; }
+.scroll-hint {
+    position: fixed; bottom: 48px; left: 50%; transform: translateX(-50%);
+    font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-muted); z-index: 100; opacity: 1; transition: opacity 0.5s;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.scroll-hint.hidden { opacity: 0; }
+.scroll-line { width: 1px; height: 32px; background: linear-gradient(to bottom, var(--black), transparent); animation: scrollPulse 2s infinite; }
+@keyframes scrollPulse { 0%, 100% { opacity: 0.3; transform: scaleY(0.6); } 50% { opacity: 1; transform: scaleY(1); } }
+@media (max-width: 768px) {
+    body { cursor: auto; } .cursor, .cursor-dot { display: none; }
+    nav { padding: 20px 24px; } .nav-links { display: none; }
+    .zone-hero { left: 5vw; right: 5vw; bottom: 10vh; }
+    .zone-side { max-width: 85vw; }
+    .zone-side.left { left: 5vw; } .zone-side.right { right: 5vw; }
+    .zone-marker { right: 24px; bottom: 24px; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+}
+</style>
 </head>
 <body>
-
+<div id="loader">
+    <img src="highsnobiety-logo-vector.svg" width="120" height="auto" alt="Highsnobiety" style="margin-bottom:8px;"/>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<canvas id="webgl"></canvas>
+<div class="progress-bar" id="progressBar"></div>
 <nav>
-    <div class="brand">Jan Lönnqvist</div>
+    <div class="nav-logo">
+        <img src="highsnobiety-logo-vector.svg" alt="Highsnobiety"/>
+        <span>· Berlin</span>
+    </div>
     <div class="nav-links">
-        <a href="#culture">Culture</a>
-        <a href="#vision">Vision</a>
-        <a href="#work">Work</a>
-        <a href="#contact">Contact</a>
+        <a href="#" onclick="scrollToZone(0);return false;">Start</a>
+        <a href="#" onclick="scrollToZone(5);return false;">Experience</a>
+        <a href="#" onclick="scrollToZone(9);return false;">Contact</a>
     </div>
 </nav>
 
-<!-- ====== HERO ====== -->
-<section class="hero parallax-section">
-    <div class="hero-bg-text" data-parallax-speed="0.15">CULTURE</div>
-    <div class="hero-label reveal">Application /Senior Creative (all genders)</div>
-    <h1 class="reveal reveal-delay-1">
-        Born in<br>
-        <span class="outline">the culture.</span><br>
-        Built for it.
-    </h1>
-    <p class="hero-sub reveal reveal-delay-2">
-        10+ years shaping brand narratives at the intersection of street fashion, music, and design. From Helsinki's underground scene to Amsterdam's creative industry. Now ready to create for the culture at Highsnobiety.
-    </p>
-    <div class="scroll-line"></div>
-</section>
-
-<!-- ====== CULTURE MARQUEE ====== -->
-<div class="marquee-section">
-    <div class="marquee-track">
-        <div class="marquee-item">Basketball <span class="dot"></span> Hip-Hop <span class="dot"></span> Streetwear <span class="dot"></span> <span class="outline-text">Art Direction</span> <span class="dot"></span> Sneakers <span class="dot"></span> Graphic Design <span class="dot"></span> Skate Culture <span class="dot"></span> <span class="outline-text">Typography</span> <span class="dot"></span></div>
-        <div class="marquee-item">Basketball <span class="dot"></span> Hip-Hop <span class="dot"></span> Streetwear <span class="dot"></span> <span class="outline-text">Art Direction</span> <span class="dot"></span> Sneakers <span class="dot"></span> Graphic Design <span class="dot"></span> Skate Culture <span class="dot"></span> <span class="outline-text">Typography</span> <span class="dot"></span></div>
+<div class="zone zone-hero active" data-zone="0">
+    <div class="hero-label">Digital Art Director & Designer</div>
+    <h1 class="hero-name">JAN<br><span class="outline">LÖNNQVIST</span></h1>
+    <p class="hero-role"><strong>10+ years</strong> shaping brand narratives across fashion, lifestyle, and digital culture. From Helsinki's underground scene to Amsterdam's creative industry. Ready to <strong>lead visual direction where brand, product, and culture collide</strong>.</p>
+</div>
+<div class="zone zone-side right" data-zone="1">
+    <div class="zone-label black">Motivation</div>
+    <h2 class="zone-title">Why<br>Highsnobiety</h2>
+    <p class="zone-text">Highsnobiety doesn't follow culture, it <span class="hl">defines how people discover it</span>. Leading visual direction for interactive editorials, campaign systems, and <span class="hl">digital experiences that set the standard</span> for fashion media is the kind of work I've been building toward for a decade.</p>
+    <div class="zone-tags"><span class="tag black">Digital Culture</span><span class="tag black">Fashion Media</span><span class="tag">Interactive Editorials</span><span class="tag">Design Systems</span></div>
+</div>
+<div class="zone zone-side left" data-zone="2">
+    <div class="zone-label black">Current Role</div>
+    <div class="zone-period">2024.Present</div>
+    <h2 class="zone-title">GLS<br>Group</h2>
+    <p class="zone-text">Group Graphic Designer across <span class="hl">40+ markets</span>. Converting brand strategy into scalable <span class="hl">design systems, campaign visuals, and digital assets</span>. Pioneering AI-integrated workflows with Midjourney, Runway, and Sora. The kind of design thinking at scale that translates directly to Highsnobiety's global output.</p>
+    <div class="zone-tags"><span class="tag black">Design Systems</span><span class="tag black">AI Workflows</span><span class="tag">Global Scale</span><span class="tag">Brand Strategy</span></div>
+</div>
+<div class="zone zone-side right" data-zone="3">
+    <div class="zone-label black">Freelance</div>
+    <div class="zone-period">Feb 2024.Aug 2024</div>
+    <h2 class="zone-title">DHL Supply<br>Chain</h2>
+    <p class="zone-text">Senior Graphic Designer. <span class="hl">Art direction and key visuals</span> across 12+ markets. Web pages, social campaigns, email systems, event design. <span class="hl">Concept through production</span>, working with developers and copywriters to deliver integrated digital campaigns.</p>
+    <div class="zone-tags"><span class="tag black">Art Direction</span><span class="tag black">Digital Campaigns</span><span class="tag">UX Design</span><span class="tag">Multi-Market</span></div>
+</div>
+<div class="zone zone-side left" data-zone="4">
+    <div class="zone-label dim">Full-time</div>
+    <div class="zone-period">Sep 2022.Feb 2024</div>
+    <h2 class="zone-title">Rituals</h2>
+    <p class="zone-text">Visual Specialist. <span class="hl">Campaign design for a premium lifestyle brand</span> with global retail presence. Translating creative direction into polished production with obsessive attention to <span class="hl">typography, grid systems, and visual hierarchy</span>. The design language discipline that editorial work demands.</p>
+    <div class="zone-tags"><span class="tag black">Visual Systems</span><span class="tag black">Premium Brand</span><span class="tag">Typography</span><span class="tag">Campaign Design</span></div>
+</div>
+<div class="zone zone-side right" data-zone="5">
+    <div class="zone-label black">Contract</div>
+    <div class="zone-period">Apr 2022.Sep 2022</div>
+    <h2 class="zone-title">HelloFresh</h2>
+    <p class="zone-text">Creative / DTP. <span class="hl">Led a team of 3 designers</span> across Benelux and France. High-velocity production collaborating with <span class="hl">editors, producers, and developers</span>. The cross-functional creative rhythm Highsnobiety's digital studio runs on.</p>
+    <div class="zone-tags"><span class="tag black">Team Lead</span><span class="tag black">Cross-Functional</span><span class="tag">High-Velocity</span><span class="tag">Production</span></div>
+</div>
+<div class="zone zone-side left" data-zone="6">
+    <div class="zone-label dim">Foundation</div>
+    <div class="zone-period">2013.2020</div>
+    <h2 class="zone-title">Agency &<br>In-House</h2>
+    <p class="zone-text"><span class="hl">Art Director at Valve Helsinki</span>: concept development, creative pitches, and visual storytelling for culture-driven brands. <span class="hl">Graphic Artist at IKEA Group</span>: brand guidelines and campaign systems. Six years across Helsinki agencies sharpening the <span class="hl">conceptual thinking and visual taste</span> this role demands.</p>
+    <div class="zone-tags"><span class="tag black">Art Direction</span><span class="tag black">Creative Pitches</span><span class="tag">Valve</span><span class="tag">IKEA</span></div>
+</div>
+<div class="zone zone-side right" data-zone="7">
+    <div class="zone-label black">Digital Craft</div>
+    <h2 class="zone-title">Design &<br>Technology</h2>
+    <p class="zone-text">Advanced <span class="hl">Figma, Adobe Creative Suite, After Effects</span>. Building interactive experiences with <span class="hl">Three.js, WebGL, and HTML/CSS</span>. This page is proof. I design UX from concept through production, establishing <span class="hl">design languages, motion systems, and grid frameworks</span> that developers can actually build.</p>
+    <div class="zone-tags"><span class="tag black">Figma</span><span class="tag black">Motion Design</span><span class="tag">Three.js</span><span class="tag">UX/UI</span><span class="tag">HTML/CSS</span></div>
+</div>
+<div class="zone zone-side left" data-zone="8">
+    <div class="zone-label black">Fit</div>
+    <h2 class="zone-title">Why<br>Me</h2>
+    <p class="zone-text"><span class="hl">Strong visual taste rooted in contemporary culture</span>, fashion, and media. Product thinking that goes beyond aesthetics. I collaborate with <span class="hl">developers, editors, and producers</span> to ship work that's both visually ambitious and technically sound. I don't just art direct, I build.</p>
+    <div class="zone-tags"><span class="tag black">Visual Taste</span><span class="tag black">Product Thinking</span><span class="tag">Culture</span><span class="tag">Developer Collaboration</span></div>
+</div>
+<div class="zone zone-cta" data-zone="9">
+    <h2 class="cta-title">Let's Build</h2>
+    <p class="cta-text">Ready to lead visual direction for the culture. Explore my portfolio or let's talk.</p>
+    <div class="cta-buttons">
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank" class="btn btn-primary">View Portfolio</a>
+        <a href="mailto:jan.lonnqvist@windowslive.com" class="btn btn-secondary">Get in Touch</a>
     </div>
 </div>
+<div class="zone-marker"><span class="num">01</span><span id="zoneLabel">START</span></div>
+<div class="scroll-hint" id="scrollHint">Scroll<div class="scroll-line"></div></div>
+<div id="scroll-spacer"></div>
 
-<!-- ====== SECTION 01: CULTURE ====== -->
-<section class="split parallax-section" id="culture">
-    <div class="split-text">
-        <div class="section-number reveal">01</div>
-        <div class="section-tag reveal">Street Culture /Not a Reference, a Lifestyle</div>
-        <h2 class="section-title reveal reveal-delay-1">
-            I don't research<br>the culture.<br>I live it.
-        </h2>
-        <p class="section-body reveal reveal-delay-2">
-            <strong>Basketball courts before boardrooms.</strong> I grew up between the court and the studio, playing ball, collecting sneakers, digging through crates. Hip-hop shaped my eye for composition and rhythm. Streetwear taught me that design is identity.<br><br>
-            <strong>This isn't a mood board to me. It's my life.</strong> From the energy of a pickup game to the typography of a bootleg tee, I bring an authenticity to creative work that can't be sourced from a trend report.
-        </p>
-    </div>
-    <div class="split-visual">
-        <div class="culture-grid" data-parallax-speed="0.08">
-            <div class="culture-cell">
-                <div class="cell-text">Court<br>Culture</div>
-                <div class="cell-number">HEL / AMS / SF</div>
-            </div>
-            <div class="culture-cell">
-                <div class="cell-text">Sneaker<br>Head</div>
-                <div class="cell-number">Since '99</div>
-            </div>
-            <div class="culture-cell">
-                <div class="cell-text">Hip-Hop<br>Rap</div>
-                <div class="cell-number">The Foundation</div>
-            </div>
-            <div class="culture-cell">
-                <div class="cell-text">Street<br>Wear</div>
-                <div class="cell-number">Fashion &times; Identity</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ====== STATEMENT ====== -->
-<section class="statement parallax-section">
-    <p class="statement-text reveal">
-        Fashion is <span class="thin">communication.</span><br>
-        Music is <span class="thin">frequency.</span><br>
-        Design is <span class="thin">both.</span>
-    </p>
-</section>
-
-<!-- ====== SECTION 02: VISION ====== -->
-<section class="split parallax-section" id="vision" style="direction: rtl;">
-    <div class="split-text" style="direction: ltr;">
-        <div class="section-number reveal">02</div>
-        <div class="section-tag reveal">Creative Vision /What I Bring to Highsnobiety</div>
-        <h2 class="section-title reveal reveal-delay-1">
-            Concept to<br>campaign.<br>Culture to<br>commerce.
-        </h2>
-        <p class="section-body reveal reveal-delay-2">
-            <strong>5+ years leading campaigns for global brands.</strong> At Rituals, I art directed the Hammam campaign, the highest-selling in the product's history. At GLS, I design across 40 countries. For Filling Pieces, I designed the "United by Generations" lookbook.<br><br>
-            <strong>I think in 360.</strong> Social-first content, video production, brand activations, pitch decks. I've led all of it. I build creative frameworks rooted in cultural insight, not just aesthetics.
-        </p>
-    </div>
-    <div class="split-visual" style="direction: ltr;">
-        <div class="stack-panel" data-parallax-speed="0.06">
-            <div class="stack-word">Art</div>
-            <div class="stack-word ghost">Direction</div>
-            <div class="stack-word">Social</div>
-            <div class="stack-word ghost">Strategy</div>
-            <div class="stack-word">Brand</div>
-            <div class="stack-word ghost">Activations</div>
-            <div class="stack-word">Video</div>
-            <div class="stack-word ghost">Production</div>
-        </div>
-    </div>
-</section>
-
-<!-- ====== CULTURE MARQUEE 2 ====== -->
-<div class="marquee-section">
-    <div class="marquee-track reverse">
-        <div class="marquee-item"><span class="outline-text">Filling Pieces</span> <span class="dot"></span> Rituals <span class="dot"></span> <span class="outline-text">IKEA</span> <span class="dot"></span> GLS <span class="dot"></span> <span class="outline-text">HelloFresh</span> <span class="dot"></span> DHL <span class="dot"></span> <span class="outline-text">HVO</span> <span class="dot"></span> UPM <span class="dot"></span></div>
-        <div class="marquee-item"><span class="outline-text">Filling Pieces</span> <span class="dot"></span> Rituals <span class="dot"></span> <span class="outline-text">IKEA</span> <span class="dot"></span> GLS <span class="dot"></span> <span class="outline-text">HelloFresh</span> <span class="dot"></span> DHL <span class="dot"></span> <span class="outline-text">HVO</span> <span class="dot"></span> UPM <span class="dot"></span></div>
-    </div>
-</div>
-
-<!-- ====== SECTION 03: WORK ====== -->
-<section class="split parallax-section" id="work">
-    <div class="split-text">
-        <div class="section-number reveal">03</div>
-        <div class="section-tag reveal">Selected Work /Fashion-Forward Campaigns</div>
-        <h2 class="section-title reveal reveal-delay-1">
-            From the<br>streets to<br>the studio.
-        </h2>
-        <p class="section-body reveal reveal-delay-2">
-            <strong>Filling Pieces.</strong> Art directed the "United by Generations" lookbook. Blended archival imagery with contemporary design for Amsterdam's premier sneaker brand.<br><br>
-            <strong>Rituals Cosmetics.</strong> Lead designer on their biggest campaigns. Hammam. Legend of the Dragon. Christmas Advent. Defined the brand book and visual identity.<br><br>
-            <strong>IKEA.</strong> Partnered with climate activists. Shot the campaign. Saved a forest. Design with purpose.
-        </p>
-    </div>
-    <div class="split-visual">
-        <div class="stripe-panel" data-parallax-speed="0.05">
-            <div class="stripe">Filling Pieces /Lookbook <span class="year">Amsterdam</span></div>
-            <div class="stripe">Rituals /Hammam Campaign <span class="year">Amsterdam</span></div>
-            <div class="stripe">Rituals /Legend of the Dragon <span class="year">Amsterdam</span></div>
-            <div class="stripe">GLS Group /Global Campaigns <span class="year">40 Countries</span></div>
-            <div class="stripe">DHL /Recruitment Campaign <span class="year">Agency Lead</span></div>
-            <div class="stripe">IKEA /Forest Campaign <span class="year">Finland</span></div>
-            <div class="stripe">HelloFresh /Brand Design <span class="year">Amsterdam</span></div>
-            <div class="stripe">HVO /Motion Design <span class="year">Amsterdam</span></div>
-        </div>
-    </div>
-</section>
-
-<!-- ====== EXPERIENCE GRID ====== -->
-<section class="ticker-section">
-    <div class="ticker-label reveal">Experience /10+ Years</div>
-    <div class="ticker-grid">
-        <div class="ticker-card reveal">
-            <div class="tc-brand">GLS Group</div>
-            <div class="tc-role">Designer /Hamburg HQ</div>
-            <div class="tc-desc">Group-level creative across 40 countries. Campaigns, expos, presentations, UI/UX. Pioneering AI-integrated design workflows with Sora, Veo3, Runway, Midjourney.</div>
-        </div>
-        <div class="ticker-card reveal reveal-delay-1">
-            <div class="tc-brand">Filling Pieces</div>
-            <div class="tc-role">Project /Amsterdam</div>
-            <div class="tc-desc">Designed the "United by Generations" lookbook for one of Amsterdam's most culturally relevant sneaker and streetwear labels.</div>
-        </div>
-        <div class="ticker-card reveal reveal-delay-2">
-            <div class="tc-brand">Rituals</div>
-            <div class="tc-role">Lead Graphic Designer /Amsterdam</div>
-            <div class="tc-desc">Led Hammam campaign (highest sales in the product's history). Owned brand book. Art directed Dragon, Advent, and sustainability campaigns.</div>
-        </div>
-        <div class="ticker-card reveal reveal-delay-3">
-            <div class="tc-brand">DHL</div>
-            <div class="tc-role">Agency /Team Lead</div>
-            <div class="tc-desc">Led the DHL account at agency level. Data-driven persona design and localized recruitment campaigns across regions.</div>
-        </div>
-        <div class="ticker-card reveal">
-            <div class="tc-brand">HelloFresh</div>
-            <div class="tc-role">Team Lead /Amsterdam</div>
-            <div class="tc-desc">Led a team of 3 creatives. Recipe cards, brand collaborations across HelloFresh and Green Chef.</div>
-        </div>
-        <div class="ticker-card reveal reveal-delay-1">
-            <div class="tc-brand">IKEA</div>
-            <div class="tc-role">Art Direction /Finland/Turkey</div>
-            <div class="tc-desc">Sustainability campaign. Partnered with activists to save old-growth forest. Photography, editing, awareness design.</div>
-        </div>
-    </div>
-</section>
-
-<!-- ====== TOOLS ====== -->
-<section class="tools-section">
-    <div class="ticker-label reveal">Toolkit</div>
-    <div class="tools-wrap reveal">
-        <span class="tool-pill">Illustrator</span>
-        <span class="tool-pill">InDesign</span>
-        <span class="tool-pill">Photoshop</span>
-        <span class="tool-pill">After Effects</span>
-        <span class="tool-pill">Premiere Pro</span>
-        <span class="tool-pill">Figma</span>
-        <span class="tool-pill">Keynote</span>
-        <span class="tool-pill">Google Slides</span>
-        <span class="tool-pill">Midjourney</span>
-        <span class="tool-pill">Sora</span>
-        <span class="tool-pill">Veo3</span>
-        <span class="tool-pill">Runway</span>
-    </div>
-</section>
-
-<!-- ====== FINAL STATEMENT ====== -->
-<section class="statement">
-    <p class="statement-text reveal">
-        I don't follow<br>
-        <span class="thin">the culture.</span><br>
-        I shape it.
-    </p>
-</section>
-
-<!-- ====== CTA ====== -->
-<section class="cta" id="contact">
-    <h2 class="reveal">Let's build<br>something real.</h2>
-    <p class="reveal reveal-delay-1">Senior Creative /Berlin / London</p>
-    <div class="cta-buttons reveal reveal-delay-2">
-        <a href="mailto:jan.lonnqvist@windowslive.com" class="filled">Email Me</a>
-        <a href="tel:+31619584748">+31 619 584 748</a>
-    </div>
-</section>
-
-<footer>
-    Jan Lönnqvist /Helsinki &middot; Amsterdam &middot; San Francisco /2026
-</footer>
-
-<script>
-// Advanced Protection
-(function(){
-    // Disable right-click
-    document.addEventListener('contextmenu', e => e.preventDefault());
-
-    // Disable keyboard shortcuts for dev tools
-    document.addEventListener('keydown', e => {
-        if (e.key === 'F12' ||
-            (e.ctrlKey && e.shiftKey && ['I','J','C','K'].includes(e.key.toUpperCase())) ||
-            (e.ctrlKey && e.key.toUpperCase() === 'U') ||
-            (e.metaKey && e.altKey && ['I','J','C','K','U'].includes(e.key.toUpperCase())) ||
-            (e.metaKey && e.shiftKey && e.key.toUpperCase() === 'C')) {
-            e.preventDefault();
-            return false;
-        }
-    });
-
-    // Disable text selection
-    document.addEventListener('selectstart', e => e.preventDefault());
-
-    // Disable drag
-    document.addEventListener('dragstart', e => e.preventDefault());
-
-    // Detect DevTools
-    const devtools = { open: false };
-    const threshold = 160;
-    setInterval(() => {
-        const widthThreshold = window.outerWidth - window.innerWidth > threshold;
-        const heightThreshold = window.outerHeight - window.innerHeight > threshold;
-        if (widthThreshold || heightThreshold) {
-            if (!devtools.open) {
-                devtools.open = true;
-                document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#000;color:#fff;font-family:sans-serif;font-size:24px;">Access Denied</div>';
-            }
-        }
-    }, 500);
-
-    // Clear console
-    console.clear();
-    console.log('%cStop!', 'color:red;font-size:48px;font-weight:bold');
-    console.log('%cThis is a protected application.', 'font-size:16px');
-})();
-
-    // Reveal on scroll
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Parallax scrolling
-    const parallaxElements = document.querySelectorAll('[data-parallax-speed]');
-    const heroBgText = document.querySelector('.hero-bg-text');
-
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            requestAnimationFrame(() => {
-                const scrollY = window.scrollY;
-
-                // Hero background text parallax
-                if (heroBgText) {
-                    heroBgText.style.transform = `translate(-50%, -50%) translateY(${scrollY * 0.15}px)`;
-                }
-
-                // Panel parallax
-                parallaxElements.forEach(el => {
-                    const speed = parseFloat(el.dataset.parallaxSpeed);
-                    const rect = el.closest('.parallax-section')?.getBoundingClientRect();
-                    if (rect) {
-                        const offset = rect.top * speed;
-                        el.style.transform = `translateY(${offset}px)`;
-                    }
-                });
-
-                ticking = false;
-            });
-            ticking = true;
-        }
-    });
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
 </script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 
+const isMobile = /Mobi|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
+
+const cursor = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+let mouseX = innerWidth / 2, mouseY = innerHeight / 2;
+let cursorX = mouseX, cursorY = mouseY;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+document.querySelectorAll('a, .btn').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
+setTimeout(() => document.getElementById('loader').classList.add('done'), 2200);
+
+const canvas = document.getElementById('webgl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0xffffff);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0xffffff, 0.008);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 1000);
+camera.position.set(0, 0, 20);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.08, 0.4, 0.95));
+
+const pmremGen = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+envScene.add(new THREE.Mesh(
+    new THREE.IcosahedronGeometry(100, 4),
+    new THREE.ShaderMaterial({
+        side: THREE.BackSide, uniforms: {},
+        vertexShader: `varying vec3 vP; void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+        fragmentShader: `varying vec3 vP; void main(){
+            vec3 d=normalize(vP); float t=d.y*.5+.5;
+            vec3 c=mix(vec3(.84,.84,.86),vec3(.94,.94,.96),t);
+            c+=vec3(.1)*smoothstep(.88,1.,dot(d,normalize(vec3(1.,.8,-.5))))*.1;
+            gl_FragColor=vec4(c,1.);}`
+    })
+));
+const envMap = pmremGen.fromScene(envScene, 0.04).texture;
+scene.environment = envMap;
+
+// ── HIGHSNOBIETY LOGO (inline SVG with real path data) ──
+const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 652 652">
+<path d="M359.8,341.8c24.4,0,24.4-18,24.4-36.6c0-18.7,0-36.6-24.4-36.6c-24.4,0-24.4,17.8-24.4,36.6
+	C335.4,323.8,335.4,341.8,359.8,341.8L359.8,341.8z M359.8,279.3c8.3,0,9.4,7.9,9.4,26c0,18.1-1.1,26-9.4,26c-8.3,0-9.4-7.8-9.4-26
+	C350.4,287.1,351.5,279.3,359.8,279.3L359.8,279.3z M441.8,321.9c0-9.7-2.7-16.5-13.2-17.9v-0.2c8-1.6,12.1-7.4,12.1-15.6
+	c0-15.1-9.3-18.3-20.6-18.3h-26.3v70.7H420C426.2,340.6,441.8,339.8,441.8,321.9L441.8,321.9z M408.6,280.7h9.1
+	c4.9-0.1,8.8,4.1,8.5,9c0,6.9-4.5,9-7.7,9h-9.9V280.7z M408.6,329.7v-20.1h8.6c7.4,0,9.8,3.8,9.8,10.1c0,9.9-7.1,10-10.2,10H408.6z
+	 M466.6,269.9h-14.8v70.7h14.8V269.9z M286.4,288.2h0.2l19.3,52.4h19.5v-70.7h-13.8v49.6h-0.2l-18.8-49.6h-20v70.7h13.8V288.2z
+	 M518,329.7h-24.6v-20.7h22v-10.9h-22v-16.8h23.8v-11.5h-38.6v70.7H518V329.7z M36.6,309.1h16.9v31.5h14.8v-70.7H53.6v28.3H36.6
+	v-28.3H21.8v70.7h14.8V309.1z M606.7,269.9l-11.3,29.9l-10.6-29.9h-62.8v11.5h18.4v59.3h14.2v-59.3h18.6l13.9,34.8v24.5H602v-24.5
+	l19.8-46.3H606.7z M95.4,269.9H80.6v70.7h14.8V269.9z M178.6,309.1h17v31.5h14.8v-70.7h-14.8v28.3h-17v-28.3h-14.8v70.7h14.8V309.1z
+	 M133,341.8c6.7-0.3,13.4-1.1,20-2.4v-35.9h-22.8v10.9h8v15.7c-2.4,0.9-4.8,1.3-7.4,1.4c-8.4,0-10.6-3.9-10.6-26.1
+	c0-13.7,0-26.2,9.2-26.2c7.8,0,8.9,5.8,8.8,12.3H153c0.9-14.8-8.1-22.9-22.7-22.9c-24.2,0-25.1,18.1-25.1,36
+	C105.2,331.5,108.1,341.8,133,341.8L133,341.8z M239.1,341.8c11.3,0,24.7-2.2,24.7-20.5c0-22.2-29.8-21.1-29.8-34.5
+	c-0.4-4.4,3.3-8,7.6-7.5c6,0,6.9,5.4,6.9,10.7h14.4c1-14.8-6.2-21.3-20.6-21.3c-18,0-23.3,8.8-23.3,19.9c0,21.1,29.8,21.9,29.8,34.6
+	c0.6,4.4-3,8.3-7.4,8c-8.1,0-8.4-5.7-8.4-12.5h-14.8C217.3,331,220.8,341.8,239.1,341.8L239.1,341.8z M21.8,373.3H602v-10.9H21.8
+	V373.3z M21.8,373.3"/>
+</svg>`;
+
+const svgLoader = new SVGLoader();
+const svgData = svgLoader.parse(svgMarkup);
+
+const extrudeSettings = {
+    depth: 8, bevelEnabled: true, bevelThickness: 1.5, bevelSize: 0.8,
+    bevelSegments: 6, curveSegments: 32
+};
+
+const blackMat = new THREE.MeshPhysicalMaterial({
+    color: 0x000000, metalness: 0.7, roughness: 0.12,
+    envMap, envMapIntensity: 1.6, clearcoat: 1.0, clearcoatRoughness: 0.03,
+    iridescence: 0.15, iridescenceIOR: 1.5, iridescenceThicknessRange: [100, 400],
+    side: THREE.DoubleSide,
+});
+
+const logoGroup = new THREE.Group();
+svgData.paths.forEach(path => {
+    const shapes = SVGLoader.createShapes(path);
+    shapes.forEach(shape => {
+        logoGroup.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shape, extrudeSettings), blackMat));
+    });
+});
+
+const box = new THREE.Box3().setFromObject(logoGroup);
+const center = box.getCenter(new THREE.Vector3());
+const maxDim = Math.max(...box.getSize(new THREE.Vector3()).toArray());
+const logoScale = 10 / maxDim;
+logoGroup.position.sub(center);
+
+const logoWrapper = new THREE.Group();
+logoWrapper.add(logoGroup);
+logoWrapper.scale.set(logoScale, logoScale, logoScale);
+logoWrapper.rotation.x = Math.PI;
+scene.add(logoWrapper);
+
+// ── GHOST TRAILS ──
+const ghostLogos = [];
+for (let g = 0; g < 6; g++) {
+    const ghostGroup = new THREE.Group();
+    const op = 0.06 - g * 0.008;
+    svgData.paths.forEach(path => {
+        const shapes = SVGLoader.createShapes(path);
+        const ghostMat = new THREE.MeshPhysicalMaterial({
+            color: 0x000000, metalness: 0.5, roughness: 0.2,
+            envMap, envMapIntensity: 1.0, transparent: true, opacity: op,
+            side: THREE.DoubleSide,
+        });
+        shapes.forEach(shape => {
+            ghostGroup.add(new THREE.Mesh(
+                new THREE.ExtrudeGeometry(shape, { depth: 8, bevelEnabled: true, bevelThickness: 1, bevelSize: 0.5, bevelSegments: 3, curveSegments: 24 }),
+                ghostMat
+            ));
+        });
+    });
+    ghostGroup.position.sub(center.clone());
+    const gw = new THREE.Group();
+    gw.add(ghostGroup);
+    gw.scale.set(logoScale, logoScale, logoScale);
+    gw.rotation.x = Math.PI;
+    scene.add(gw);
+    ghostLogos.push(gw);
+}
+
+// ── ORBITING ELEMENTS ──
+function createSphere(sz) {
+    return new THREE.Mesh(new THREE.SphereGeometry(sz, 24, 24),
+        new THREE.MeshPhysicalMaterial({ color: 0x000000, metalness: 0.6, roughness: 0.15, envMap, envMapIntensity: 1.5, clearcoat: 1.0 }));
+}
+function createDiamond(sz) {
+    return new THREE.Mesh(new THREE.OctahedronGeometry(sz, 0),
+        new THREE.MeshPhysicalMaterial({ color: 0x111111, metalness: 0.7, roughness: 0.1, envMap, envMapIntensity: 2.0, transparent: true, opacity: 0.85 }));
+}
+function createDisc(sz) {
+    return new THREE.Mesh(new THREE.CylinderGeometry(sz, sz, sz * 0.15, 24),
+        new THREE.MeshPhysicalMaterial({ color: 0x0a0a0a, metalness: 0.5, roughness: 0.2, envMap, envMapIntensity: 1.2 }));
+}
+function createTorus(sz) {
+    return new THREE.Mesh(new THREE.TorusGeometry(sz, sz * 0.3, 12, 24),
+        new THREE.MeshPhysicalMaterial({ color: 0x050505, metalness: 0.6, roughness: 0.15, envMap, envMapIntensity: 1.5 }));
+}
+const orbitItems = [];
+const creators = [() => createSphere(0.28), () => createDiamond(0.25), () => createDisc(0.26),
+    () => createSphere(0.22), () => createTorus(0.18), () => createDiamond(0.2),
+    () => createSphere(0.16), () => createDisc(0.22)];
+for (let i = 0; i < 8; i++) {
+    const item = creators[i]();
+    scene.add(item);
+    orbitItems.push({
+        mesh: item, radius: 4.5 + Math.random() * 3.5, speed: 0.12 + Math.random() * 0.3,
+        offset: (i / 8) * Math.PI * 2, yOffset: (Math.random() - 0.5) * 3,
+        tilt: Math.random() * 0.5, spinSpeed: 0.5 + Math.random() * 2,
+    });
+}
+
+const ringGroup = new THREE.Group();
+const ring1 = new THREE.Mesh(new THREE.TorusGeometry(5.5, 0.015, 16, 120),
+    new THREE.MeshStandardMaterial({ color: 0x000000, transparent: true, opacity: 0.08 }));
+ring1.rotation.x = Math.PI * 0.5; ringGroup.add(ring1);
+const ring2 = new THREE.Mesh(new THREE.TorusGeometry(7, 0.01, 16, 120),
+    new THREE.MeshStandardMaterial({ color: 0x000000, transparent: true, opacity: 0.05 }));
+ring2.rotation.x = Math.PI * 0.35; ring2.rotation.z = Math.PI * 0.2; ringGroup.add(ring2);
+scene.add(ringGroup);
+
+const particleCount = 150;
+const pGeo = new THREE.BufferGeometry();
+const pPos = new Float32Array(particleCount * 3);
+const pBasePos = [];
+for (let i = 0; i < particleCount; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const r = 8 + Math.random() * 20;
+    pPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+    pPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+    pPos[i*3+2] = r * Math.cos(phi);
+    pBasePos.push({ x: pPos[i*3], y: pPos[i*3+1], z: pPos[i*3+2] });
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pCanvas = document.createElement('canvas'); pCanvas.width = 32; pCanvas.height = 32;
+const pCtx = pCanvas.getContext('2d');
+const pGrad = pCtx.createRadialGradient(16,16,0,16,16,16);
+pGrad.addColorStop(0, 'rgba(0,0,0,0.4)'); pGrad.addColorStop(0.4, 'rgba(0,0,0,0.12)'); pGrad.addColorStop(1, 'rgba(0,0,0,0)');
+pCtx.fillStyle = pGrad; pCtx.fillRect(0,0,32,32);
+scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({
+    size: 0.08, map: new THREE.CanvasTexture(pCanvas), color: 0x000000,
+    transparent: true, opacity: 0.3, depthWrite: false, sizeAttenuation: true
+})));
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
+keyLight.position.set(8, 12, 10); scene.add(keyLight);
+const fillLight = new THREE.PointLight(0xffffff, 1.3, 40);
+fillLight.position.set(-8, 5, 8); scene.add(fillLight);
+const backLight = new THREE.PointLight(0xffffff, 0.9, 40);
+backLight.position.set(8, -5, -6); scene.add(backLight);
+const rimLight = new THREE.DirectionalLight(0xffffff, 0.5);
+rimLight.position.set(-5, -3, -10); scene.add(rimLight);
+
+let scroll = 0, targetScroll = 0;
+const scrollHeight = document.getElementById('scroll-spacer').offsetHeight - innerHeight;
+const zones = document.querySelectorAll('.zone');
+const zoneLabel = document.getElementById('zoneLabel');
+const scrollHint = document.getElementById('scrollHint');
+const progressBar = document.getElementById('progressBar');
+const zoneNames = ['START', 'WHY HIGHSNOBIETY', 'GLS GROUP', 'DHL', 'RITUALS', 'HELLOFRESH', 'FOUNDATION', 'DIGITAL CRAFT', 'FIT', 'CONNECT'];
+const zoneThresholds = [0, 0.08, 0.17, 0.27, 0.37, 0.47, 0.57, 0.67, 0.78, 0.90];
+let currentZone = 0;
+window.addEventListener('scroll', () => { targetScroll = scrollY / scrollHeight; }, { passive: true });
+window.scrollToZone = function(i) { window.scrollTo({ top: zoneThresholds[i] * scrollHeight, behavior: 'smooth' }); };
+
+const clock = new THREE.Clock();
+function animate() {
+    requestAnimationFrame(animate);
+    const time = clock.getElapsedTime();
+    scroll += (targetScroll - scroll) * 0.06;
+
+    if (!isMobile) {
+        cursorX += (mouseX - cursorX) * 0.1; cursorY += (mouseY - cursorY) * 0.1;
+        cursor.style.left = cursorX + 'px'; cursor.style.top = cursorY + 'px';
+        cursorDot.style.left = mouseX + 'px'; cursorDot.style.top = mouseY + 'px';
+    }
+
+    progressBar.style.width = (scroll * 100) + '%';
+    let newZone = 0;
+    for (let i = zoneThresholds.length - 1; i >= 0; i--) { if (scroll >= zoneThresholds[i] - 0.03) { newZone = i; break; } }
+    if (newZone !== currentZone) { currentZone = newZone; zoneLabel.textContent = zoneNames[currentZone]; }
+    zones.forEach((z, i) => z.classList.toggle('active', i === currentZone));
+    scrollHint.classList.toggle('hidden', scroll > 0.03);
+    document.querySelector('.zone-marker .num').textContent = String(currentZone + 1).padStart(2, '0');
+
+    const scrollRot = scroll * Math.PI * 4;
+    logoWrapper.rotation.y = time * 0.2 + scrollRot;
+    logoWrapper.rotation.x = Math.PI + Math.sin(time * 0.15) * 0.3 + scroll * 1.2;
+    logoWrapper.rotation.z = Math.cos(time * 0.1) * 0.15 + Math.sin(scroll * Math.PI * 3) * 0.4;
+    const scalePulse = logoScale * (1.0 + Math.sin(time * 0.5) * 0.05);
+    logoWrapper.scale.setScalar(scalePulse);
+
+    for (let i = 0; i < ghostLogos.length; i++) {
+        const delay = (i + 1) * 0.12;
+        const pt = time - delay;
+        const ps = Math.max(0, scroll - delay * 0.02);
+        const psr = ps * Math.PI * 4;
+        ghostLogos[i].rotation.y = pt * 0.2 + psr;
+        ghostLogos[i].rotation.x = Math.PI + Math.sin(pt * 0.15) * 0.3 + ps * 1.2;
+        ghostLogos[i].rotation.z = Math.cos(pt * 0.1) * 0.15 + Math.sin(ps * Math.PI * 3) * 0.4;
+        ghostLogos[i].scale.setScalar(scalePulse * (1 + (i + 1) * 0.03));
+    }
+
+    for (const oi of orbitItems) {
+        const a = time * oi.speed + oi.offset + scroll * Math.PI;
+        oi.mesh.position.set(
+            Math.cos(a) * oi.radius,
+            Math.sin(a) * oi.radius * 0.6 + oi.yOffset + Math.sin(time * 0.3 + oi.offset) * 0.5,
+            Math.sin(a * 0.7 + oi.tilt) * oi.radius * 0.3
+        );
+        oi.mesh.rotation.y = time * oi.spinSpeed;
+        oi.mesh.rotation.x = time * oi.spinSpeed * 0.6;
+    }
+
+    ringGroup.rotation.y = time * 0.06 + scroll * 0.5;
+    ring1.rotation.z = time * 0.1; ring2.rotation.z = -time * 0.07;
+
+    const pArr = pGeo.attributes.position.array;
+    for (let i = 0; i < particleCount; i++) {
+        const idx = i * 3, bp = pBasePos[i];
+        pArr[idx] = bp.x + Math.sin(time * 0.2 + i * 0.5) * 0.5;
+        pArr[idx+1] = bp.y + Math.cos(time * 0.15 + i * 0.3) * 0.4;
+        pArr[idx+2] = bp.z + Math.sin(time * 0.1 + i * 0.2) * 0.3;
+    }
+    pGeo.attributes.position.needsUpdate = true;
+
+    fillLight.intensity = 1.3 + Math.sin(time * 0.5) * 0.2;
+    backLight.intensity = 0.9 + Math.cos(time * 0.4) * 0.15;
+
+    const mx = (mouseX / innerWidth - 0.5) * 2;
+    const my = (mouseY / innerHeight - 0.5) * -2;
+    const camAngle = scroll * Math.PI * 3;
+    const camRadius = 18 + Math.sin(scroll * Math.PI * 2.5) * 4 - scroll * 3;
+    const camHeight = Math.sin(scroll * Math.PI * 2) * 3.5 + Math.cos(scroll * Math.PI * 3.4) * 2;
+    camera.position.x = Math.sin(camAngle) * camRadius + mx * 1.2;
+    camera.position.y = camHeight + my * 0.8;
+    camera.position.z = Math.cos(camAngle) * camRadius;
+    camera.lookAt(0, 0, 0);
+
+    composer.render();
+}
+animate();
+
+window.addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+    composer.setSize(innerWidth, innerHeight);
+});
+</script>
 </body>
 </html>
